@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "pencil",
+  "title": "Pencil",
+  "description": "One adjustable six-sided wooden pencil for Blender, that gets shorter and blunter with use.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/pencil",
+  "tags": [
+    "college",
+    "drawing",
+    "modern",
+    "office",
+    "pencil",
+    "school",
+    "stationery",
+    "writing"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
