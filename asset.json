@@ -1,25 +1,66 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "pencil",
   "title": "Pencil",
   "description": "One adjustable six-sided wooden pencil for Blender, that gets shorter and blunter with use.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/pencil",
-  "tags": [
-    "college",
-    "drawing",
-    "modern",
-    "office",
-    "pencil",
-    "school",
-    "stationery",
-    "writing"
-  ],
+  "tags": ["college", "drawing", "modern", "office", "pencil", "school", "stationery", "writing"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "pencil-190", "name": "Pencil 190", "offer": {"kind": "node_group", "name": "Pencil"}, "settings": {"Seed": 1}},
+    {
+      "id": "pencil-used",
+      "name": "Pencil used",
+      "offer": {"kind": "node_group", "name": "Pencil"},
+      "settings": {"Seed": 2, "Length": 0.12, "Sharp": 0.4, "Rubber left": 0.25}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Pencil",
+        "kind": "node_group",
+        "file": "Pencil.blend",
+        "settings": [
+          {
+            "name": "Length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.19,
+            "min": 0.05,
+            "max": 0.25,
+            "description": "It gets shorter as it is used"
+          },
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.0072, "min": 0.004, "max": 0.015},
+          {
+            "name": "Sharp",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.9,
+            "min": 0.1,
+            "max": 1.0,
+            "description": "Lower for a blunt point"
+          },
+          {"name": "Rubber left", "type": "number", "unit": "factor", "default": 0.8, "min": 0.05, "max": 1.0},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Paint", "Wood", "Lead", "Metal", "Rubber"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Pencil", "kind": "object", "file": "Pencil.blend"}
+    ]
   }
 }
